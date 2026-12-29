@@ -2,6 +2,11 @@
 (function () {
   const CHAVE = "dinamika_imoveis_v3";
   const C = window.NK_CONFIG;
+  // O que o painel publicou na aba "Site e equipe" (site-publicado.js) vale por cima de dados.js.
+  const S = window.NK_SITE;
+  if (S && S.config) Object.assign(C, S.config);
+  C.equipe = S && Array.isArray(S.equipe) ? S.equipe : (C.equipe || []);
+  C.textos = (S && S.textos) || {};
 
   const NK = {
     config: C,
@@ -12,9 +17,22 @@
       let salvo = null;
       try { salvo = localStorage.getItem(CHAVE); } catch (e) {}
       const em = Number(localStorage.getItem(CHAVE + "_em") || 0);
-      if (pub && Array.isArray(pub.imoveis) && (!salvo || Number(pub.em) >= em)) return JSON.parse(JSON.stringify(pub.imoveis));
-      if (salvo) { try { return JSON.parse(salvo); } catch (e) {} }
-      return JSON.parse(JSON.stringify(window.NK_IMOVEIS_EXEMPLO));
+      if (pub && Array.isArray(pub.imoveis) && (!salvo || Number(pub.em) >= em)) return NK.juntarCatalogo(JSON.parse(JSON.stringify(pub.imoveis)), Number(pub.em));
+      if (salvo) { try { return NK.juntarCatalogo(JSON.parse(salvo), em); } catch (e) {} }
+      return NK.juntarCatalogo(JSON.parse(JSON.stringify(window.NK_IMOVEIS_EXEMPLO)), 0);
+    },
+    // Catálogo do WhatsApp (catalogo-whatsapp.js): só entra o que chegou depois da última gravação da lista.
+    // Assim, o que a imobiliária apagar ou mudar no painel continua valendo.
+    juntarCatalogo(lista, em) {
+      const novos = [];
+      for (const c of window.NK_CATALOGO || []) {
+        if (Number(c.catEm) <= em) continue;
+        const ja = lista.find(i => i.id === c.id);
+        if (!ja) novos.push(JSON.parse(JSON.stringify(c)));
+        else if (ja.preco !== c.preco) { if (c.preco < ja.preco) ja.precoAntigo = ja.preco; ja.preco = c.preco; }
+      }
+      const fora = new Set((window.NK_CATALOGO_FORA || []).filter(f => Number(f.em) > em).map(f => f.id));
+      return novos.concat(lista).filter(i => !fora.has(i.id) || !NK.ativo(i));
     },
     salvarImoveis(lista, em) {
       localStorage.setItem(CHAVE, JSON.stringify(lista));

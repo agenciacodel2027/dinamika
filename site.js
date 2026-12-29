@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   const todos = NK.lerImoveis();
   let imoveis = todos.filter(NK.ativo);
-  const fechados = todos.filter(i => !NK.ativo(i)).sort((a, b) => String(b.fechadoEm || "").localeCompare(String(a.fechadoEm || "")));
+  const fechados = todos.filter(i => !NK.ativo(i) && !i.exemplo).sort((a, b) => String(b.fechadoEm || "").localeCompare(String(a.fechadoEm || "")));
   let filtro = { finalidade: "", tipo: "", bairro: "", max: 0 };
   let extra = { quartos: 0, ordem: "", codigo: "" };
   const DIA = 864e5;
@@ -13,11 +13,14 @@
   // Contatos e marca
   $("#logo-topo").innerHTML = NK.logo(56);
   $("#logo-rodape").innerHTML = NK.logo(56);
-  if (C.amostra) $("#faixa-amostra").hidden = false;
   $("#whats-topo").href = NK.linkWhats("Olá, Dinâmika! Vim pelo site.");
+  // "Falar com um corretor" vai para o mesmo número do financiamento (pedido em 17/12/2026)
+  const linkCorretor = t => { const n = String(C.whatsappFinanciamento || "").replace(/\D/g, ""); return n.length >= 10 ? "https://wa.me/" + (n.length <= 11 ? "55" + n : n) + "?text=" + encodeURIComponent(t) : NK.linkWhats(t); };
+  if ($("#whats-abertura")) $("#whats-abertura").href = linkCorretor("Olá, Dinâmika! Vim pelo site e quero falar com um corretor.");
   $("#whats-quem").href = NK.linkWhats("Olá, Dinâmika! Vim pelo site e quero falar com a equipe.");
   $("#whats-anunciar").href = NK.linkWhats("Olá, Dinâmika! Quero anunciar o meu imóvel.");
   $("#rodape-whats").href = NK.linkWhats("Olá, Dinâmika! Vim pelo site.");
+  if (C.amostra && $("#faixa-amostra")) $("#faixa-amostra").hidden = false;
   $("#rodape-whats").textContent = "WhatsApp " + C.whatsappTexto;
   $("#rodape-email").href = "mailto:" + C.email;
   $("#rodape-email").textContent = C.email;
@@ -25,9 +28,10 @@
   $("#rodape-insta").textContent = "Instagram @" + C.instagram;
   $("#rodape-threads").href = "https://www.threads.net/@" + C.threads;
   $("#rodape-threads").textContent = "Threads @" + C.threads;
+  $("#rodape-threads").hidden = !C.threads; $("#rodape-email").hidden = !C.email;
+  $("#fone-topo").textContent = C.whatsappTexto; $("#fone-topo").href = "tel:+" + C.whatsapp; $("#end-topo").textContent = C.endereco;
   if (!C.email) $("#rodape-email").hidden = true;
   if (!C.threads) $("#rodape-threads").hidden = true;
-  if (C.endereco) { const e = document.createElement("span"); e.className = "rodape-endereco"; e.textContent = "📍 " + C.endereco; $("#rodape-email").after(e); }
   if (C.whatsapp2) { const w = document.createElement("a"); w.target = "_blank"; w.rel = "noopener"; w.href = "https://wa.me/" + C.whatsapp2 + "?text=" + encodeURIComponent("Olá, Dinâmika! Vim pelo site."); w.textContent = "WhatsApp " + C.whatsapp2Texto; $("#rodape-whats").after(w); }
 
   // Ícones das redes
@@ -35,13 +39,15 @@
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
     threads: '<path d="M16.5 11.2c-.3-2.4-1.9-3.7-4.3-3.7-2 0-3.4.9-4 2.4M8.2 15c.4 1.5 1.8 2.3 3.6 2.2 2.3-.1 3.4-1.6 3.4-3.4 0-1.6-1.3-2.6-3.3-2.6-1.9 0-3 .8-3 2 0 1 .9 1.7 2.3 1.6 1.7-.1 2.6-1.4 2.6-3.5"/><path d="M19 8.5C17.8 5 15.2 3 12 3 6.9 3 4 6.6 4 12s2.9 9 8 9c3.6 0 6.3-1.9 7-5"/>',
     whatsapp: '<path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2Z"/>',
-    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    facebook: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/>'
   };
   const REDES = [
     ["instagram", "Instagram", "https://www.instagram.com/" + C.instagram],
-    ["threads", "Threads", "https://www.threads.net/@" + C.threads],
+    ...(C.facebook ? [["facebook", "Facebook", C.facebook]] : []),
+    ...(C.threads ? [["threads", "Threads", "https://www.threads.net/@" + C.threads]] : []),
     ["whatsapp", "WhatsApp", NK.linkWhats("Olá, Dinâmika! Vim pelo site.")],
-    ["email", "E-mail", "mailto:" + C.email]
+    ...(C.email ? [["email", "E-mail", "mailto:" + C.email]] : [])
   ].filter(([k]) => (k !== "email" || C.email) && (k !== "threads" || C.threads));
   const iconesHTML = REDES.map(([k, nome, url]) =>
     `<a href="${NK.esc(url)}" target="_blank" rel="noopener" aria-label="${nome}" title="${nome}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONES[k]}</svg></a>`).join("");
@@ -62,12 +68,13 @@
     }, { rootMargin: "400px" });
     carregarInsta.observe($("#redes"));
   } else $("#redes").hidden = true;
+  if (C.endereco) { $("#rodape-endereco").textContent = "📍 " + C.endereco; $("#rodape-endereco").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.endereco.replace(/ · /g, ", ")); }
+  if (C.cnpj) $("#empresa").textContent = (C.razaoSocial ? C.razaoSocial + " · " : "") + "CNPJ " + C.cnpj;
   $("#copy").textContent = "© " + new Date().getFullYear() + " " + C.nome + (C.cidade ? " · " + C.cidade : "");
-  if (C.frase) $("#texto-rodape").textContent = "Avaliação, venda e aluguel de imóveis" + (C.cidade ? " em " + C.cidade.replace("-", " - ") : "") + ". " + C.frase;
   // O texto do topo fica no index.html (Dinâmika).
-  if (C.fotoEquipe) {
+  const naVitrine = []; // sem carrossel no topo
+  if (C.fotoEquipe && $("#abertura-foto")) {
     $("#abertura-foto").hidden = false; $(".abertura").classList.add("com-foto");
-    // Profundidade: as camadas acompanham o mouse de leve (só no computador)
     const camadas = document.querySelectorAll(".abertura-pessoa .camada");
     if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
       let pedido = 0;
@@ -81,8 +88,100 @@
       $(".abertura").addEventListener("mouseleave", () => camadas.forEach(c => c.style.translate = "0 0"));
     }
   }
+  if (naVitrine.length && $("#abertura-vitrine")) {
+    $("#abertura-vitrine").hidden = false; $(".abertura").classList.add("com-vitrine");
+    const palco = $("#vitrine-palco"), pontos = $("#vitrine-pontos");
+    // Fundo: fotos de casas em alta qualidade (ilustrativas, Unsplash). O cartão mostra o imóvel real da Dinâmika.
+    const FUNDOS = (C.fundosAbertura && C.fundosAbertura.length ? C.fundosAbertura : ["photo-1600596542815-ffad4c1539a9", "photo-1600585154340-be6161a56a0c", "photo-1613490493576-7fde63acd811", "photo-1600607687939-ce8a6c25118c"])
+      .map(f => f.startsWith("photo-") ? "https://images.unsplash.com/" + f + "?w=1920&q=75&auto=format&fit=crop" : f);
+    // Fotos ilustrativas bonitas no carrossel, pelo tipo do imóvel (as fotos reais ficam na página do imóvel)
+    const ILUSTRA = {
+      casa: ["photo-1564013799919-ab600027ffc6", "photo-1568605114967-8130f3a36994", "photo-1512917774080-9991f1c4c750", "photo-1570129477492-45c003edd2be", "photo-1580587771525-78b9dba3b914", "photo-1600047509807-ba8f99d2cdde", "photo-1605276374104-dee2a0ed3cd6"],
+      apartamento: ["photo-1545324418-cc1a3fa10c00", "photo-1502672260266-1c1ef2d93688", "photo-1600566753190-17f0baa2a6c3"],
+      comercial: ["photo-1497366216548-37526070297c", "photo-1497366811353-6870744d04b2"],
+      terreno: ["photo-1500382017468-9049fed747ef"], rural: ["photo-1416331108676-a22ccb276e35", "photo-1500382017468-9049fed747ef"]
+    };
+    const usados = {};
+    const fotoBonita = i => { const lista = ILUSTRA[i.tipo] || ILUSTRA.casa, k = usados[i.tipo] = (usados[i.tipo] ?? -1) + 1;
+      return `<img src="https://images.unsplash.com/${lista[k % lista.length]}?w=900&q=75&auto=format&fit=crop" alt="Foto ilustrativa" loading="lazy">`; };
+    const fotoDe = {}; naVitrine.forEach(i => fotoDe[i.id] = fotoBonita(i));
+    palco.innerHTML = naVitrine.map((i, n) => `
+      <a class="vitrine-slide${n ? "" : " ativo"}" href="#imovel-${NK.esc(i.id)}" data-id="${NK.esc(i.id)}" aria-label="${NK.esc(i.titulo)}">
+        <div class="vitrine-foto"><img src="${NK.esc(FUNDOS[n % FUNDOS.length])}" alt="" ${n ? 'loading="lazy"' : 'fetchpriority="high"'}></div>
+        <div class="vitrine-info"><span class="vitrine-mini">${fotoDe[i.id]}</span><span class="vitrine-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vitrine-preco">${NK.preco(i)}</span></span></div>
+      </a>`).join("");
+    pontos.innerHTML = naVitrine.map((_, n) => `<button type="button" class="${n ? "" : "ativo"}" aria-label="Imóvel ${n + 1}"></button>`).join("");
+    const slides = [...palco.children], bolinhas = [...pontos.children];
+    let atual = 0, timer = 0;
+    const aoTrocar = [];
+    const ir = n => {
+      atual = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle("ativo", k === atual));
+      bolinhas.forEach((b, k) => b.classList.toggle("ativo", k === atual));
+      aoTrocar.forEach(f => f(atual));
+    };
+    // Layouts do carrossel: "vidro" (padrão), "faixa", "janela" e "lateral". Para ver outro: ?vitrine=faixa
+    const skin = new URLSearchParams(location.search).get("vitrine") || C.layoutVitrine || "vidro";
+    const abert = $(".abertura"); abert.classList.add("skin-" + skin);
+    const cartao = (i, n, cls) => `<a class="${cls}${n ? "" : " ativo"}" href="#imovel-${NK.esc(i.id)}" data-id="${NK.esc(i.id)}" data-n="${n}">
+        <span class="vc-foto">${fotoDe[i.id]}</span><span class="vc-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vc-preco">${NK.preco(i)}</span></span></a>`;
+    if (skin === "faixa" || skin === "lateral") {
+      const box = document.createElement("div"); box.className = "vitrine-" + skin;
+      box.innerHTML = (skin === "lateral" ? '<span class="vl-titulo">Imóveis em destaque</span>' : "") + naVitrine.map((i, n) => cartao(i, n, "vc")).join("");
+      $("#abertura-vitrine").appendChild(box);
+      const cs = [...box.querySelectorAll(".vc")];
+      aoTrocar.push(k => { cs.forEach((c, j) => c.classList.toggle("ativo", j === k)); if (skin === "faixa") cs[k].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); });
+      box.addEventListener("mouseenter", () => { const c = cs.find(x => x.matches(":hover")); });
+      cs.forEach((c, j) => c.addEventListener("mouseenter", () => { ir(j); clearInterval(timer); }));
+      box.addEventListener("click", e => { const c = e.target.closest(".vc"); if (c) { e.preventDefault(); abrir(c.dataset.id); } });
+    }
+    if (skin === "janela") {
+      const box = document.createElement("div"); box.className = "vitrine-janela";
+      box.innerHTML = naVitrine.map((i, n) => cartao(i, n, "vj")).join("");
+      $("#abertura-vitrine").appendChild(box);
+      const cs = [...box.querySelectorAll(".vj")];
+      aoTrocar.push(k => cs.forEach((c, j) => c.classList.toggle("ativo", j === k)));
+      box.addEventListener("click", e => { const c = e.target.closest(".vj"); if (c) { e.preventDefault(); abrir(c.dataset.id); } });
+    }
+    const girar = () => { clearInterval(timer); if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => ir(atual + 1), 5000); };
+    bolinhas.forEach((b, k) => b.onclick = () => { ir(k); girar(); });
+    $("#vitrine-ant").onclick = () => { ir(atual - 1); girar(); };
+    $("#vitrine-prox").onclick = () => { ir(atual + 1); girar(); };
+    palco.addEventListener("click", e => { const a = e.target.closest(".vitrine-slide"); if (a) { e.preventDefault(); abrir(a.dataset.id); } });
+    $("#abertura-vitrine").addEventListener("mouseenter", () => clearInterval(timer));
+    $("#abertura-vitrine").addEventListener("mouseleave", girar);
+    if (slides.length < 2) $(".vitrine-controles").hidden = true;
+    girar();
+  }
   if (C.premio) { $("#selo-premio").hidden = false; $("#selo-premio span").textContent = C.premio; }
   $("#creci").textContent = C.creci ? "CRECI " + C.creci : "";
+
+  // Equipe (cadastrada no painel, aba "Site e equipe"): cartões com telefone e WhatsApp de cada um
+  const soNum = t => String(t || "").replace(/\D/g, "");
+  const comDDI = t => { const n = soNum(t); return n.length <= 11 ? "55" + n : n; };
+  const equipe = (C.equipe || []).filter(p => p.nome);
+  if (equipe.length) {
+    const iniciais = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+    const zap = p => "https://wa.me/" + comDDI(p.whatsapp) + "?text=" + encodeURIComponent("Olá, " + p.nome.split(" ")[0] + "! Vim pelo site da Dinâmika.");
+    $("#grade-equipe").innerHTML = equipe.map(p => `<div class="pessoa-card">
+        ${p.foto ? `<img src="${NK.esc(p.foto)}" alt="${NK.esc(p.nome)}" loading="lazy">` : `<span class="pessoa-ini">${NK.esc(iniciais(p.nome))}</span>`}
+        <b>${NK.esc(p.nome)}</b>${p.cargo ? `<small>${NK.esc(p.cargo)}</small>` : ""}${p.creci ? `<small>CRECI ${NK.esc(p.creci)}</small>` : ""}
+        ${p.telefone ? `<a class="pessoa-tel" href="tel:+${comDDI(p.telefone)}">📞 ${NK.esc(p.telefone)}</a>` : ""}
+        ${p.whatsapp ? `<a class="botao botao-whats" href="${zap(p)}" target="_blank" rel="noopener">WhatsApp ${NK.esc(p.whatsapp)}</a>` : ""}
+      </div>`).join("");
+    $("#equipe").hidden = false; $("#menu-equipe").hidden = false;
+    $("#rodape-equipe").innerHTML = equipe.filter(p => p.whatsapp || p.telefone).map(p => p.whatsapp
+      ? `<a href="${zap(p)}" target="_blank" rel="noopener">${NK.esc(p.nome.split(" ")[0])}: ${NK.esc(p.whatsapp)}</a>`
+      : `<a href="tel:+${comDDI(p.telefone)}">${NK.esc(p.nome.split(" ")[0])}: ${NK.esc(p.telefone)}</a>`).join("");
+  }
+
+  // Textos trocados no painel. Na frase principal, o que vier entre *asteriscos* fica em destaque.
+  const T = C.textos || {};
+  document.querySelectorAll("[data-txt]").forEach(el => {
+    const v = T[el.dataset.txt]; if (v == null || !String(v).trim()) return;
+    if (el.dataset.txt === "abertura-titulo") el.innerHTML = NK.esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    else el.textContent = v;
+  });
 
   // Opções da busca
   const form = $("#busca");
@@ -215,6 +314,10 @@
   });
 
   // Simulador de financiamento (tabela Price, valores aproximados)
+  // Financiamento: número próprio (whatsappFinanciamento, trocável no painel); sem ele, o WhatsApp principal.
+  const foneFin = String(C.whatsappFinanciamento || "").trim(), digFin = soNum(foneFin);
+  const linkFin = t => digFin.length >= 10 ? "https://wa.me/" + comDDI(foneFin) + "?text=" + encodeURIComponent(t) : NK.linkWhats(t);
+  if (digFin.length >= 10) { const f = $("#sim-fone"); f.hidden = false; f.href = "tel:+" + comDDI(foneFin); f.textContent = "📞 Financiamento: " + foneFin; }
   function simular() {
     const valor = numero($("#sim-valor").value), entrada = numero($("#sim-entrada").value);
     const anos = Number($("#sim-prazo").value), juros = Number($("#sim-juros").value) / 100 / 12;
@@ -224,7 +327,7 @@
     $("#sim-resultado").innerHTML = fin
       ? `<small>Parcela aproximada</small><b>${R(parcela)}</b><span>${n} parcelas · financiando ${R(fin)}</span><span>Renda sugerida: a partir de ${R(parcela / 0.3)}</span>`
       : `<small>Preencha o valor do imóvel</small>`;
-    $("#sim-whats").href = NK.linkWhats(`Olá, Dinâmika! Fiz a simulação no site: imóvel de ${R(valor)}, entrada de ${R(entrada)}, ${anos} anos. Parcela aproximada de ${R(parcela)}. Podem me ajudar com o financiamento?`);
+    $("#sim-whats").href = linkFin(`Olá, Dinâmika! Fiz a simulação no site: imóvel de ${R(valor)}, entrada de ${R(entrada)}, ${anos} anos. Parcela aproximada de ${R(parcela)}. Podem me ajudar com o financiamento?`);
   }
   ["#sim-valor", "#sim-entrada"].forEach(s => $(s).addEventListener("input", e => { const n = numero(e.target.value); e.target.value = n ? n.toLocaleString("pt-BR") : ""; simular(); }));
   ["#sim-prazo", "#sim-juros"].forEach(s => $(s).addEventListener("input", () => { $("#sim-prazo-txt").textContent = $("#sim-prazo").value + " anos"; simular(); }));
@@ -256,7 +359,7 @@
   // Negócios fechados: prova social com carimbo
   function desenharFechados() {
     if (!fechados.length) { $("#fechados").hidden = true; return; }
-    $("#fechados").hidden = false;
+    $("#fechados").hidden = false; $("#menu-fechados").hidden = false;
     const vend = fechados.filter(i => i.status !== "alugado").length, alug = fechados.length - vend;
     $("#placar-fechados").innerHTML =
       (vend ? `<div><b data-conta="${vend}">0</b><span>${vend === 1 ? "vendido" : "vendidos"}</span></div>` : "") +
@@ -325,8 +428,8 @@
       }
       pontos.push(p);
       const rotulo = i.preco ? NK.preco(i).replace(/\s/g, " ").replace(/\.000(?=\D|$)/, " mil").replace(",00", "") : "Consulte";
-      const icone = L.divIcon({ className: "", iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -46],
-        html: `<div class="pino-preco ${i.finalidade}"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>${NK.esc(rotulo)}</div>` });
+      const icone = L.divIcon({ className: "", iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -62],
+        html: `<div class="pino-casa ${i.finalidade}"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M50 9 L91 45 V86 Q91 91 86 91 H14 Q9 91 9 86 V45 Z" fill="#fff" stroke="#F25C05" stroke-width="9" stroke-linejoin="round"/><g fill="none" stroke="#F25C05" stroke-width="4.5"><rect x="35" y="50" width="30" height="28"/><path d="M50 50 V78 M35 64 H65"/></g><path d="M50 9 L66 23" stroke="#33302D" stroke-width="9" stroke-linecap="round"/></svg><span>${NK.esc(rotulo)}</span></div>` });
       marcadores[i.id] = L.marker(p, { icon: icone, title: i.titulo }).addTo(camada).bindPopup(`
         <div class="pop">${NK.imagem(i, "pop-foto")}<b>${NK.preco(i)}</b><span>${NK.esc(i.titulo)}</span>
         <small>📍 ${NK.esc(i.bairro)}${exato ? "" : " · localização aproximada"}</small><button type="button" data-abrir="${i.id}">Ver fotos e detalhes</button></div>`, { maxWidth: 240 });
@@ -353,3 +456,13 @@
   const alvo = location.hash.match(/^#imovel-(.+)$/);
   if (alvo) setTimeout(() => abrir(alvo[1]), 300);
 })();
+
+// Guarda uma cópia do site no aparelho para abrir mesmo sem internet
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// Aviso de privacidade (LGPD): aparece uma vez por aparelho
+try {
+  if (!localStorage.getItem("dinamika_aviso_privacidade")) {
+    const av = document.getElementById("aviso-privacidade");
+    if (av) { av.hidden = false; document.getElementById("aviso-ok").onclick = () => { localStorage.setItem("dinamika_aviso_privacidade", "1"); av.hidden = true; }; }
+  }
+} catch (e) {}

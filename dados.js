@@ -9,15 +9,23 @@ window.NK_CONFIG = {
   whatsappTexto: "(34) 99154-1662",
   whatsapp2: "5534991887730",         // (34) 99188-7730, segundo número do post de set/2025
   whatsapp2Texto: "(34) 99188-7730",
-  email: "",                          // PENDENTE: e-mail da imobiliária
+  email: "imobiliariadinamika847@gmail.com",   // do bio.site deles, 29/12/2026
   endereco: "Rua Gerson Coutinho, 222 · Coromandel-MG",   // post de 24/09/2025
   instagram: "imobiliariadinamika_",
   threads: "",
   // Posts do Instagram deles mostrados no site (o código do link instagram.com/p/CODIGO)
-  postsInstagram: ["DeKRluDpoWk", "Df5FsqLD4o2", "DO_uhnpj5nA"],
+  postsInstagram: ["Dgpg-bfRJxT", "DgX2M8qh8_N", "Df5FsqLD4o2"],
   cidade: "Coromandel-MG",
   frase: "Desde 2014 realizando sonhos. Compra, venda, locação, administração e assessoria imobiliária.",
   premio: "Desde 2014 em Coromandel",
+  // Equipe mostrada no site até a imobiliária publicar a dela no painel (aba "Site e equipe").
+  equipe: [
+    { id: "eq1", nome: "Amanda", cargo: "", foto: "fotos/pessoa-amanda.webp?2" },
+    { id: "eq2", nome: "Sônia", cargo: "", foto: "fotos/pessoa-sonia.webp?3" },
+    { id: "eq3", nome: "Natal", cargo: "", foto: "fotos/pessoa-natal.webp?2" },
+    { id: "eq4", nome: "Renato", cargo: "", foto: "fotos/pessoa-renato.webp?2" },
+    { id: "eq5", nome: "Paulo", cargo: "", foto: "fotos/pessoa-paulo.webp?2" }
+  ],
   fotoEquipe: true,                    // fotos/equipe-recorte.webp e fotos/dk-equipe.webp, do Instagram deles
   creci: "",                           // PENDENTE: CRECI da imobiliária
   amostra: true,                       // mostra a faixa "site de demonstração"
@@ -34,9 +42,16 @@ window.NK_CONFIG = {
 };
 
 window.NK_IMOVEIS_EXEMPLO = [
-  // Imóveis REAIS, tirados dos reels do Instagram @imobiliariadinamika_ (out a nov/2026).
+  // Imóveis REAIS, tirados dos reels do Instagram @imobiliariadinamika_ (out a dez/2026).
   // Os posts não dizem o bairro: ficam como "Coromandel" até a Dinâmika informar.
   // Preço só aparece quando o post informa; sem preço = "Valor sob consulta".
+  {
+    id: "dk8", finalidade: "aluguel", tipo: "casa", criadoEm: "2026-12-07",
+    titulo: "Casa ampla 4 quartos com 2 suítes e área verde", bairro: "Coromandel",
+    preco: 2200, quartos: 4, banheiros: 3, vagas: 0, area: 0,
+    descricao: "Casa ampla e confortável, com ambientes práticos para toda a família: 4 quartos, sendo 2 suítes; sala; cozinha; despensa; banheiro social; lavanderia e amplo espaço externo com área verde. Aluguel de R$ 2.200,00 por mês.",
+    destaque: true, fotos: ["fotos/dk-Dgpg-bfRJxT.webp"], video: "https://www.instagram.com/reel/Dgpg-bfRJxT/"
+  },
   {
     id: "dk1", finalidade: "aluguel", tipo: "casa", criadoEm: "2026-11-30",
     titulo: "Casa 3 quartos com suíte e área gourmet", bairro: "Coromandel",
@@ -85,30 +100,5 @@ window.NK_IMOVEIS_EXEMPLO = [
     preco: 0, quartos: 3, banheiros: 2, vagas: 2, area: 0,
     descricao: "Casa de alto padrão para aluguel: 3 quartos, sendo uma suíte; sala; banheiro social; cozinha com armários, cooktop, churrasqueira e despensa; área de lazer com piscina e lavabo; lavanderia e garagem para 2 carros.",
     destaque: true, fotos: ["fotos/dk-DeMR9JeRWoa.webp"], video: "https://www.instagram.com/reel/DeMR9JeRWoa/"
-  },
-  // Negócios fechados ILUSTRATIVOS (aparecem com carimbo, como prova social)
-  {
-    id: "ex9", exemplo: true, finalidade: "venda", tipo: "casa", status: "vendido", fechadoEm: "2026-11-20",
-    titulo: "Casa 3 quartos com área gourmet", bairro: "Centro",
-    preco: 390000, quartos: 3, banheiros: 2, vagas: 2, area: 160,
-    descricao: "Vendida com financiamento e FGTS.", destaque: false, fotos: []
-  },
-  {
-    id: "ex10", exemplo: true, finalidade: "aluguel", tipo: "apartamento", status: "alugado", fechadoEm: "2026-11-12",
-    titulo: "Apartamento 2 quartos com sacada", bairro: "Bairro Novo",
-    preco: 1350, quartos: 2, banheiros: 1, vagas: 1, area: 62,
-    descricao: "Alugado em uma semana.", destaque: false, fotos: []
-  },
-  {
-    id: "ex11", exemplo: true, finalidade: "venda", tipo: "terreno", status: "fechado", fechadoEm: "2026-10-28",
-    titulo: "Lote de 300 m² com potencial de valorização", bairro: "Jardim das Flores",
-    preco: 82000, quartos: 0, banheiros: 0, vagas: 0, area: 300,
-    descricao: "Negócio fechado à vista.", destaque: false, fotos: []
-  },
-  {
-    id: "ex12", exemplo: true, finalidade: "venda", tipo: "rural", status: "vendido", fechadoEm: "2026-10-05",
-    titulo: "Chácara de 1 hectare com pomar", bairro: "Zona rural",
-    preco: 450000, quartos: 2, banheiros: 1, vagas: 3, area: 10000,
-    descricao: "Vendida para família de Coromandel.", destaque: false, fotos: []
   }
 ];
