@@ -68,7 +68,7 @@
     }, { rootMargin: "400px" });
     carregarInsta.observe($("#redes"));
   } else $("#redes").hidden = true;
-  if (C.endereco) { $("#rodape-endereco").textContent = "📍 " + C.endereco; $("#rodape-endereco").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.endereco.replace(/ · /g, ", ")); }
+  if (C.endereco) { $("#rodape-endereco").textContent = C.endereco; $("#rodape-endereco").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.endereco.replace(/ · /g, ", ")); }
   if (C.cnpj) $("#empresa").textContent = (C.razaoSocial ? C.razaoSocial + " · " : "") + "CNPJ " + C.cnpj;
   $("#copy").textContent = "© " + new Date().getFullYear() + " " + C.nome + (C.cidade ? " · " + C.cidade : "");
   // O texto do topo fica no index.html (Dinâmika).
@@ -460,11 +460,11 @@
       }
       pontos.push(p);
       const rotulo = i.preco ? NK.preco(i).replace(/\s/g, " ").replace(/\.000(?=\D|$)/, " mil").replace(",00", "") : "Consulte";
-      const icone = L.divIcon({ className: "", iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -62],
-        html: `<div class="pino-casa ${i.finalidade}"><svg class="pino-logo" viewBox="0 0 176 210" aria-hidden="true"><path d="M26 6 H150 Q170 6 170 26 V150 Q170 170 150 170 H112 L88 202 L64 170 H26 Q6 170 6 150 V26 Q6 6 26 6 Z" fill="#F25C05" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><g transform="translate(8 8)" fill="none" stroke="#fff"><path d="M52 34 H84 Q128 34 128 80 Q128 126 84 126 H52 Z M66 34 V126" stroke-width="8"/><path d="M66 80 L94 54 M74 74 L96 104" stroke-width="6" stroke-linecap="round"/></g></svg><span>${NK.esc(rotulo)}</span></div>` });
-      marcadores[i.id] = L.marker(p, { icon: icone, title: i.titulo }).addTo(camada).bindPopup(`
+      const icone = L.divIcon({ className: "", iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -78],
+        html: `<div class="pino-casa ${i.finalidade}"><svg class="pino-logo" viewBox="0 0 96 122" aria-hidden="true"><path class="pino-corpo" d="M48 118 C48 118 91 76 91 47 A43 43 0 1 0 5 47 C5 76 48 118 48 118 Z" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><g transform="translate(48 47) scale(.5) translate(-90 -80)" fill="none" stroke="#fff"><path d="M52 34 H84 Q128 34 128 80 Q128 126 84 126 H52 Z M67 34 V126" stroke-width="9"/><path d="M67 80 L95 54 M75 74 L97 104" stroke-width="7" stroke-linecap="round"/></g></svg><span>${NK.esc(rotulo)}</span></div>` });
+      marcadores[i.id] = L.marker(p, { icon: icone, riseOnHover: true, title: i.titulo }).addTo(camada).bindPopup(`
         <div class="pop">${NK.imagem(i, "pop-foto")}<b>${NK.preco(i)}</b><span>${NK.esc(i.titulo)}</span>
-        <small>📍 ${NK.esc(i.bairro)}${exato ? "" : " · localização aproximada"}</small><button type="button" data-abrir="${i.id}">Ver fotos e detalhes</button></div>`, { maxWidth: 240 });
+        <small>${NK.esc(i.bairro)}${exato ? "" : " · localização aproximada"}</small><button type="button" data-abrir="${i.id}">Ver fotos e detalhes</button></div>`, { maxWidth: 240 });
     });
     if (pontos.length > 1) mapa.fitBounds(pontos, { padding: [50, 50], maxZoom: 15 });
     const v = lista.filter(i => i.finalidade === "venda").length;
@@ -473,7 +473,7 @@
     $("#mapa-lista").innerHTML = lista.length ? lista.map(i => `
       <button type="button" class="item-mapa" data-voar="${i.id}">
         <span class="mini-foto">${NK.imagem(i)}</span>
-        <span class="txt"><b class="${i.finalidade}">${NK.preco(i)}</b><span>${NK.esc(i.titulo)}</span><small>📍 ${NK.esc(i.bairro)} · ${NK.selo(i)}</small></span>
+        <span class="txt"><b class="${i.finalidade}">${NK.preco(i)}</b><span>${NK.esc(i.titulo)}</span><small>${NK.esc(i.bairro)} · ${NK.selo(i)}</small></span>
       </button>`).join("") : `<p class="vazio-mapa">Nenhum imóvel com esse filtro.</p>`;
   }
   $("#mapa").addEventListener("click", e => { const b = e.target.closest("[data-abrir]"); if (b) abrir(b.dataset.abrir); });

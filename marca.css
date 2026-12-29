@@ -47,3 +47,31 @@
 /* ponto do mapa: a logo da Dinamika */
 .pino-casa .pino-logo { width: 46px; height: 55px; }
 @media (max-width: 560px) { .pino-casa .pino-logo { width: 38px; height: 46px; } .mx .pino-casa span { font-size: .62rem; padding: 2px 7px; } }
+/* telas largas: o D comeca sempre depois do titulo */
+@media (min-width: 901px) { .lam-equipe .d-marca { width: min(64%, calc(48.8% + 150px)); } }
+/* a foto nunca corta ninguem nem cobre o texto */
+.lam-equipe .d-marca img { width: auto; height: auto; max-height: 67.5%; max-width: 97%; }
+@media (max-width: 900px) { .lam-equipe .d-marca { height: min(88vw, 540px); } .lam-equipe .d-marca img { max-height: calc(100% - 50px); max-width: 100%; right: 0; } }
+@media (min-width: 561px) and (max-width: 900px) { .lamina { height: 800px; } .lam-equipe .d-marca img { right: 2%; } }
+/* ===== revisao geral 29/12/2026 ===== */
+/* pin do mapa: gota sobria na cor do modelo, com a logo; laranja so ao passar o mouse/tocar */
+.pino-casa { gap: 2px; width: max-content; } .pino-casa .pino-logo { width: 44px; height: 56px; max-width: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); } .pino-corpo { fill: var(--g); transition: fill .2s; }
+.pino-casa:hover { transform: translate(-50%, -100%); } .pino-casa:hover .pino-corpo { fill: var(--laranja); }
+.mx .pino-casa span { background: #fff; color: var(--g); border: 1px solid var(--li); border-radius: 6px; font-size: .78rem; font-weight: 700; padding: 3px 8px; box-shadow: 0 2px 5px rgba(0,0,0,.16); }
+@media (max-width: 900px) { .pino-casa .pino-logo { width: 38px; height: 48px; } .mx .pino-casa span { display: none; } }
+/* titulos: o mesmo marcador em todas as secoes */
+.m1 #simulador h2::before, .m1 .ajuda h2::before, .m1 .anuncie h2::before { content: ""; display: block; width: 30px; height: 30px; margin-bottom: 14px; border-radius: 3px 15px 15px 3px; background: var(--laranja); } .cor-marca .anuncie h2::before { background: #fff !important; }
+.m1 .ajuda::after, .m1 .anuncie::after { opacity: .13; } @media (max-width: 900px) { .m1 .ajuda::after, .m1 .anuncie::after { display: none; } }
+/* mesma forma e mesmo tom em tudo */
+.m1 #ver-todos, .m1 .botao-fino, .m1 .campos1 button { border-radius: 6px 24px 24px 6px; } .m1 .avise h3 { color: var(--g); } .m1 .avise p, .m1 .avise small { color: var(--su); } .m1 .livre { border-color: var(--g); } .m1 #voz, .m1 .livre #voz { background: var(--a); }
+.m1 .procura1 .envolve, .m1 .procura1 form { box-shadow: 0 22px 50px rgba(20, 32, 40, .13); } .m1 .coracao { background: #fff; color: var(--g); top: 12px; right: 14px; } .m1 .tem-video { right: auto; left: 12px; bottom: 12px; }
+.m1 .robo-botao, .mx .aviso-privacidade button { background: var(--g); }
+/* simulador */
+.m1 .sim-campos { align-items: end; } .m1 .sim-campos label:has([type=range]) { grid-template-columns: auto 1fr; } .m1 .sim-campos label:has([type=range]) input { grid-column: 1 / -1; }
+.m1 .sim-campos input[type=range] { -webkit-appearance: none; appearance: none; background: none; height: 52px; margin: 0; } .m1 [type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--g) 22%, #fff); } .m1 [type=range]::-moz-range-track { height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--g) 22%, #fff); }
+.m1 [type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 4px 14px 14px 4px; background: var(--laranja); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); } .m1 [type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 4px 14px 14px 4px; background: var(--laranja); border: 3px solid #fff; }
+.m1 .rodape .final span:empty { display: none; }
+/* controles do carrossel nao encostam no D */
+@media (min-width: 901px) and (max-width: 1250px) { .m1 .comando { gap: 5px; } .m1 .comando > button { width: 38px; height: 38px; } #capa-pontos { padding: 0 6px; } #capa-pontos i { width: 14px; } #capa-pontos .on i { width: 28px; } }
+@media (max-width: 900px) { .m1 .lam-equipe .capa-sub { max-width: 60ch !important; } .m1 .lam-equipe .envolve { padding-top: 26px !important; } .lam-equipe .d-marca { height: min(80vw, 520px); } }
+@media (max-width: 560px) { .m1 .lamina { height: 620px; } .m1 .campos1 select, .m1 .campos1 input { font-size: .92rem; padding-left: 10px; } .m1 .livre .ir { padding: 0 16px 0 13px; } }
