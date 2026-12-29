@@ -551,7 +551,7 @@ a.cartao { color: inherit; text-decoration: none; }
 .abertura-vitrine::after { content: "Imagens ilustrativas"; position: absolute; left: 12px; bottom: 76px; z-index: 3; font-size: .62rem; color: rgba(255,255,255,.45); }
 @media (max-width: 860px) { .vitrine-info { width: auto; grid-template-columns: 80px 1fr; gap: 12px; } .vitrine-mini { width: 80px; height: 80px; } .abertura-vitrine::after { bottom: 72px; } }
 
-/* Pinos do mapa com a casinha da marca Dinâmika (pedido de 07/12/2026) */
+/* Pontos do mapa com a logo da Dinâmika (29/12/2026) */
 .pino-casa { position: absolute; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 2px; cursor: pointer; animation: pino-cai .5s cubic-bezier(.3,1.5,.5,1) both; transition: transform .2s; }
 .pino-casa svg { filter: drop-shadow(0 4px 6px rgba(31,28,26,.35)); }
 .pino-casa span { white-space: nowrap; background: var(--azul); color: #fff; font-family: Poppins, sans-serif; font-weight: 700; font-size: .7rem; padding: 3px 9px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(31,28,26,.3); }

@@ -461,7 +461,7 @@
       pontos.push(p);
       const rotulo = i.preco ? NK.preco(i).replace(/\s/g, " ").replace(/\.000(?=\D|$)/, " mil").replace(",00", "") : "Consulte";
       const icone = L.divIcon({ className: "", iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -62],
-        html: `<div class="pino-casa ${i.finalidade}"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M50 9 L91 45 V86 Q91 91 86 91 H14 Q9 91 9 86 V45 Z" fill="#fff" stroke="#F25C05" stroke-width="9" stroke-linejoin="round"/><g fill="none" stroke="#F25C05" stroke-width="4.5"><rect x="35" y="50" width="30" height="28"/><path d="M50 50 V78 M35 64 H65"/></g><path d="M50 9 L66 23" stroke="#33302D" stroke-width="9" stroke-linecap="round"/></svg><span>${NK.esc(rotulo)}</span></div>` });
+        html: `<div class="pino-casa ${i.finalidade}"><svg class="pino-logo" viewBox="0 0 176 210" aria-hidden="true"><path d="M26 6 H150 Q170 6 170 26 V150 Q170 170 150 170 H112 L88 202 L64 170 H26 Q6 170 6 150 V26 Q6 6 26 6 Z" fill="#F25C05" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><g transform="translate(8 8)" fill="none" stroke="#fff"><path d="M52 34 H84 Q128 34 128 80 Q128 126 84 126 H52 Z M66 34 V126" stroke-width="8"/><path d="M66 80 L94 54 M74 74 L96 104" stroke-width="6" stroke-linecap="round"/></g></svg><span>${NK.esc(rotulo)}</span></div>` });
       marcadores[i.id] = L.marker(p, { icon: icone, title: i.titulo }).addTo(camada).bindPopup(`
         <div class="pop">${NK.imagem(i, "pop-foto")}<b>${NK.preco(i)}</b><span>${NK.esc(i.titulo)}</span>
         <small>📍 ${NK.esc(i.bairro)}${exato ? "" : " · localização aproximada"}</small><button type="button" data-abrir="${i.id}">Ver fotos e detalhes</button></div>`, { maxWidth: 240 });

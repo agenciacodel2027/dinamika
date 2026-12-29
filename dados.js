@@ -20,11 +20,11 @@ window.NK_CONFIG = {
   premio: "Desde 2014 em Coromandel",
   // Equipe mostrada no site até a imobiliária publicar a dela no painel (aba "Site e equipe").
   equipe: [
-    { id: "eq1", nome: "Amanda", cargo: "", foto: "fotos/pessoa-amanda.webp?4" },
-    { id: "eq2", nome: "Sônia", cargo: "", foto: "fotos/pessoa-sonia.webp?4" },
-    { id: "eq3", nome: "Natal", cargo: "", foto: "fotos/pessoa-natal.webp?4" },
-    { id: "eq4", nome: "Renato", cargo: "", foto: "fotos/pessoa-renato.webp?4" },
-    { id: "eq5", nome: "Paulo", cargo: "", foto: "fotos/pessoa-paulo.webp?4" }
+    { id: "eq1", nome: "Amanda", cargo: "", foto: "fotos/pessoa-amanda.webp?5" },
+    { id: "eq2", nome: "Sônia", cargo: "", foto: "fotos/pessoa-sonia.webp?5" },
+    { id: "eq3", nome: "Natal", cargo: "", foto: "fotos/pessoa-natal.webp?5" },
+    { id: "eq4", nome: "Renato", cargo: "", foto: "fotos/pessoa-renato.webp?5" },
+    { id: "eq5", nome: "Paulo", cargo: "", foto: "fotos/pessoa-paulo.webp?5" }
   ],
   fotoEquipe: true,                    // fotos/equipe-recorte.webp e fotos/dk-equipe.webp, do Instagram deles
   creci: "",                           // PENDENTE: CRECI da imobiliária

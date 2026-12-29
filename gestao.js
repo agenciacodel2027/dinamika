@@ -68,7 +68,7 @@
   const clientesDo = im => G.clientes.filter(c => ativo(c) && combina(c, im)).sort((a, b) => combina(b, im) - combina(a, im));
   function mensagemImoveis(c, lista) {
     return `Olá, ${c.nome.split(" ")[0]}! Aqui é da Imobiliária Dinâmika. Separei ${lista.length > 1 ? "estes imóveis" : "este imóvel"} com o perfil que você procura:\n\n` +
-      lista.slice(0, 5).map(im => `🏠 ${im.titulo} (${im.bairro}) — ${NK.preco(im)}\n${linkImovel(im.id)}`).join("\n\n") +
+      lista.slice(0, 5).map(im => `${im.titulo} (${im.bairro}) — ${NK.preco(im)}\n${linkImovel(im.id)}`).join("\n\n") +
       "\n\nQuer marcar uma visita?";
   }
 
@@ -196,7 +196,7 @@
         <td><small>${esc(procura || "—")}</small></td>
         <td><select class="situacao" data-cli="${c.id}">${Object.entries(ETAPAS).map(([v, t]) => `<option value="${v}" ${c.etapa === v ? "selected" : ""}>${t}</option>`).join("")}</select></td>
         <td>${c.proximo ? `<span class="etiqueta ${c.proximo < d ? "vermelho" : c.proximo === d ? "laranja" : ""}">${dataBR(c.proximo)}</span>` : "—"}</td>
-        <td>${n ? `<button class="etiqueta verde" data-comb="${c.id}" style="border:0;cursor:pointer">🏠 ${n} imóvel(is)</button>` : '<small style="color:var(--suave)">nenhum ainda</small>'}</td>
+        <td>${n ? `<button class="etiqueta verde" data-comb="${c.id}" style="border:0;cursor:pointer">${n} imóvel(is)</button>` : '<small style="color:var(--suave)">nenhum ainda</small>'}</td>
         <td><div class="acoes">${c.tel ? `<a href="${wa(c.tel, "Olá, " + c.nome.split(" ")[0] + "! Aqui é da Imobiliária Dinâmika.")}" target="_blank" rel="noopener"><button>WhatsApp</button></a>` : ""}
           <button data-edcli="${c.id}">Editar</button><button data-apcli="${c.id}" class="perigo">Apagar</button></div></td></tr>`;
     }).join("") : `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--suave)">Nenhum cliente aqui. Toque em "Novo cliente" e guarde o que a pessoa procura.</td></tr>`;
@@ -219,7 +219,7 @@
   function mostrarCombinaCliente(id) {
     const c = cliente(id), lista = imoveisDo(c), box = $("#combina-box");
     box.hidden = false;
-    box.innerHTML = `<h3 style="margin-top:0">🏠 Imóveis para ${esc(c.nome)}</h3>` + lista.map(im => `
+    box.innerHTML = `<h3 style="margin-top:0">Imóveis para ${esc(c.nome)}</h3>` + lista.map(im => `
       <div class="combina-item"><div class="mini">${NK.imagem(im)}</div><div><b>${esc(im.titulo)}</b><br><small>${esc(im.bairro)} · ${NK.preco(im)}</small></div></div>`).join("") +
       `<div class="linha-botoes">${c.tel ? `<a class="botao botao-whats" target="_blank" rel="noopener" href="${wa(c.tel, mensagemImoveis(c, lista))}" data-avisou="${c.id}">Mandar todos no WhatsApp</a>` : "<small>Cadastre o WhatsApp do cliente para mandar com um toque.</small>"}</div>`;
     box.scrollIntoView({ behavior: "smooth" });

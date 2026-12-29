@@ -1,0 +1,49 @@
+/* Modelo 1 + marca: o "D" da logo como forma; laranja so no detalhe. Variaveis: --g escuro, --g2 rodape, --a claro, --d D claro */
+.m1 { --grafite: var(--g); --tinta: var(--g); --areia: var(--a); --papel: #fff; --linha: var(--li); --suave: var(--su); --corte: 8px 44px 44px 8px; }
+.m1 .faixa-amostra, .m1 .rodape { background: var(--g2); } .m1 .ajuda, .m1 .anuncie, .lam-grafite { background-color: var(--g); color: #fff; }
+.m1 .botao, .m1 .livre .ir { border-radius: 6px 24px 24px 6px; color: var(--g2); padding-right: 26px; } .m1 .botao-whats { background: var(--g); color: #fff; } .m1 .botao-claro { color: inherit; }
+.m1 .janela .botao-whats, .m1 .sim-resultado .botao-whats, .m1 .anuncie .botao { background: var(--laranja); color: var(--g2); }
+.m1 .cartao, .m1 .avise, .m1 .sim-resultado, .m1 .mapa-caixa, .lam-fotos button { border-radius: var(--corte); } .lam-fotos button { border-radius: 8px 30px 30px 8px; }
+.m1 .cartao .preco, .m1 .item-mapa .txt b, .m1 .item-mapa .txt b.aluguel, .m1 .lam-fotos b, .m1 .janela .preco { color: var(--g); }
+.m1 .chips button.ativo, .mx .pino-casa span { background: var(--g); border-color: var(--g); } .m1 .tem-video { background: var(--g); }
+.m1 .leaflet-tile-pane { filter: grayscale(.75) brightness(1.03); } .m1 #sim-resultado b { color: #fff; } .m1 .sim-resultado { border-left: 8px solid var(--laranja); }
+.m1 .capa-sub, .m1 .capa1 .capa-sub { color: var(--su); } .m1 .ajuda { --suave: #D5DCE4; position: relative; overflow: hidden; } .m1 .anuncie { position: relative; overflow: hidden; } .m1 .ajuda .envolve, .m1 .anuncie .envolve { position: relative; z-index: 1; }
+.m1 .ajuda::after, .m1 .anuncie::after { content: ""; position: absolute; right: -3%; top: -30%; height: 160%; aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' fill='none' stroke='%23F25C05' stroke-width='3'%3E%3Cpath d='M30 14H72Q142 14 142 80Q142 146 72 146H30ZM46 14V146'/%3E%3C/svg%3E") center/contain no-repeat; opacity: .5; }
+.m1 .cabeca-secao h2::before, .m1 .mapa-titulo h2::before, .m1 .sobre1 h2:first-of-type::before { content: ""; display: block; width: 30px; height: 30px; margin-bottom: 14px; border-radius: 3px 15px 15px 3px; background: var(--laranja); }
+/* abertura: equipe na frente do D */
+.lam-equipe { background: var(--a) !important; } .lam-equipe .d-marca { position: absolute; right: 2%; top: 5%; height: 118%; aspect-ratio: .98; border-radius: 0 50% 50% 0 / 0 50% 50% 0; background: var(--g); box-shadow: inset 34px 0 0 var(--g), inset 44px 0 0 var(--laranja); }
+.m1 .capa1 .x-antiga { inset: auto 1.5% 0 auto; width: auto; height: 90%; object-fit: contain; object-position: 50% 100%; }
+.lam-gente { position: relative; } .lam-gente img { object-fit: contain; object-position: 50% 100%; border-radius: 0; } .lam-grafite.lam-anuncia { background-image: none; } .lam-gente::before { content: ""; position: absolute; inset: 9% 8% 0 12%; background: var(--laranja); border-radius: 0 50% 0 0 / 0 70% 0 0; } .lam-gente img { position: relative; }
+.m1 .pessoa-card img { background: var(--a); border-radius: 8px 50% 50% 8px / 8px 50% 50% 8px; border-left: 5px solid var(--laranja); }
+@media (max-width: 900px) { .lam-equipe .d-marca { height: auto; width: 96%; aspect-ratio: 1; top: auto; bottom: -22%; right: 2%; } .m1 .capa1 .x-antiga { height: auto; width: 100%; right: 0; bottom: 58px; } }
+.m1 .ajuda::after, .m1 .anuncie::after { opacity: .2; } .lam-grafite { background-position: 30% 40%; }
+.m1 .capa1 .x-antiga, .lam-gente img { -webkit-mask-image: linear-gradient(to left, transparent, #000 5%); mask-image: linear-gradient(to left, transparent, #000 5%); }
+@media (max-width: 900px) { .m1 .capa1 .x-antiga { bottom: 30px; } }
+/* equipe SEMPRE sobre D claro: no fundo escuro a borda do recorte aparece */
+.m1 { --luz: linear-gradient(115deg, #E3E8EE, #F4F6F9 55%, #E6EAF0); }
+.lam-equipe { background: var(--g) !important; color: #fff; } .m1 .capa1 .lam-equipe .capa-sub { color: #DCE3EC; }
+.lam-equipe .d-marca { right: 1.2%; top: 6%; width: 64%; height: 130%; aspect-ratio: auto; background: var(--luz); box-shadow: -10px 0 0 var(--laranja); border-radius: 0 330px 0 0; }
+.m1 .capa1 .x-antiga { right: 3.2%; height: 86%; }
+.lam-gente::before { inset: 7% 0 0 0; background: var(--luz); box-shadow: -10px 0 0 var(--laranja); border-radius: 0 240px 0 0; } .lam-gente img { padding: 0 3%; }
+@media (max-width: 900px) { .lam-equipe .d-marca { width: calc(100% - 26px); right: 0; top: auto; bottom: 0; height: 88vw; border-radius: 0 170px 0 0; } .m1 .capa1 .x-antiga { right: 0; width: calc(100% - 30px); height: auto; } .lam-gente::before { border-radius: 0 130px 0 0; inset: 0 0 0 10px; } }
+/* foto refinada: o fundo da imagem e #EBEFF4, igual ao D claro (sem emenda) */
+.m1 { --luz: #EBEFF4; } .m1 .capa1 .x-antiga, .lam-gente img { -webkit-mask-image: none; mask-image: none; } .m1 .pessoa-card img { background: #EBEFF4; }
+.m1 .capa1 .x-antiga { height: 88%; }
+/* foto presa dentro da curva do D */
+.m1 { --luz: #ECEFF5; } .m1 .pessoa-card img { background: #ECEFF5; }
+.lam-equipe .d-marca { overflow: hidden; } .d-marca img { position: absolute; right: 2.5%; bottom: 27.7%; height: 67.5%; width: auto; max-width: none; }
+.lam-gente::before { display: none; } .m1 .lam-gente { margin-top: 38px; height: calc(100% - 38px); padding-top: 0; overflow: hidden; background: var(--luz); border-left: 10px solid var(--laranja); border-radius: 0 240px 0 0; }
+@media (max-width: 900px) { .d-marca img { right: 0; bottom: 30px; width: 100%; height: auto; } .m1 .lam-gente { margin-top: 0; height: auto; border-radius: 0 130px 0 0; } }
+
+/* as 3 paletas (classe no body) */
+.cor-marca { --g: #2F3033; --g2: #222326; --a: #F4F4F5; --li: #E0E0E2; --su: #5B5C61; }
+.cor-petroleo { --g: #123C42; --g2: #0B2A2E; --a: #EEF4F4; --li: #D5E1E1; --su: #4C6367; }
+.cor-azul { --g: #14294B; --g2: #0D1C35; --a: #EFF3F8; --li: #D8E0EA; --su: #50607A; }
+.cor-marca .lam-equipe, .cor-marca .lam-anuncia, .cor-marca .anuncie { background-color: var(--laranja) !important; color: #fff; }
+.cor-marca .capa1 .lam-equipe .capa-sub, .cor-marca .lam-anuncia p, .cor-marca .anuncie p { color: #222326; font-weight: 500; }
+.cor-marca .lam-equipe .d-marca { box-shadow: -10px 0 0 #2F3033; } .cor-marca .lam-gente { border-color: #2F3033 !important; }
+.cor-marca .lam-anuncia .botao, .cor-marca .anuncie .botao { background: #2F3033; color: #fff; } .cor-marca .anuncie::after { filter: brightness(0) invert(1); opacity: .28; }
+.cor-marca .comando > button:hover { background: #2F3033; color: #fff; }
+/* ponto do mapa: a logo da Dinamika */
+.pino-casa .pino-logo { width: 46px; height: 55px; }
+@media (max-width: 560px) { .pino-casa .pino-logo { width: 38px; height: 46px; } .mx .pino-casa span { font-size: .62rem; padding: 2px 7px; } }

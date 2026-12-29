@@ -9,15 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Onest:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css"><script defer src="vendor/leaflet/leaflet.js"></script>
-<link rel="stylesheet" href="estilo.css?v=43"><link rel="stylesheet" href="modelos.css?v=43">
+<link rel="stylesheet" href="estilo.css?v=45"><link rel="stylesheet" href="modelos.css?v=45"><link rel="stylesheet" href="marca.css?v=45">
 </head>
-<body class="mx m1">
-<div class="faixa-amostra" id="faixa-amostra" hidden><b>Demonstração</b> <a href="modelo-1.html" aria-current=page>Modelo 1</a> <a href="modelo-2.html">Modelo 2</a> <a href="modelo-3.html">Modelo 3</a> <a href="admin.html">Painel</a></div>
+<body class="mx m1 cor-marca">
+<div class="faixa-amostra" id="faixa-amostra" hidden><b>Demonstração</b> <a href="modelo-1.html" aria-current=page>Cores da marca</a> <a href="modelo-2.html">Petróleo</a> <a href="modelo-3.html">Azul-marinho</a> <a href="admin.html">Painel</a></div>
 <header class="topo"><div class="envolve"><a href="#" id="logo-topo" aria-label="Início"></a><nav><a href="#imoveis">Imóveis</a><a href="#mapa-secao">Mapa</a><a href="#fechados" id="menu-fechados" hidden>Vendidos</a><a href="#quem-somos">Quem somos</a><a href="#equipe" id="menu-equipe" hidden>Equipe</a><a href="#simulador">Financiamento</a><a href="#anunciar">Anunciar</a></nav><a class="botao botao-whats" id="whats-topo" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg><span>WhatsApp</span></a><button type="button" id="abre-menu" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <main>
 
 <section class="capa1" aria-roledescription="carrossel" aria-label="Destaques"><div class="trilho" id="trilho">
-<div class="lamina lam-equipe"><img src="fotos/equipe-larga.webp?2" alt="Equipe da Imobiliária Dinâmika: Amanda, Sônia, Natal, Renato e Paulo" width="2673" height="1000" fetchpriority="high"><div class="envolve"><div><p class="desde" id="selo-premio" hidden><span></span></p><h1 data-txt="abertura-titulo">Seu novo lar começa aqui.</h1><p class="capa-sub" data-txt="abertura-texto">Compra, venda, aluguel e administração de imóveis, com uma equipe que conhece cada rua da cidade.</p></div></div></div>
+<div class="lamina lam-equipe"><span class="d-marca"><img src="fotos/equipe-marca.webp" alt="Equipe da Imobiliária Dinâmika: Amanda, Sônia, Natal, Renato e Paulo" width="1253" height="810" fetchpriority="high"></span><div class="envolve"><div><p class="desde" id="selo-premio" hidden><span></span></p><h1 data-txt="abertura-titulo">Seu novo lar começa aqui.</h1><p class="capa-sub" data-txt="abertura-texto">Compra, venda, aluguel e administração de imóveis, com uma equipe que conhece cada rua da cidade.</p></div></div></div>
 </div><div class="envolve comando"><button type="button" id="capa-ant" aria-label="Destaque anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div id="capa-pontos"></div><button type="button" id="capa-prox" aria-label="Próximo destaque"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" id="capa-pausa" aria-label="Pausar a troca automática"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div></section>
 <div class="envolve"><form class="procura1" id="busca"><div class="livre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="busca-livre" type="text" autocomplete="off" aria-label="Descreva o imóvel que você procura" placeholder="O que você procura? Ex.: casa 3 quartos até 1.700"><button type="button" id="voz" hidden aria-label="Buscar falando" title="Buscar falando"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="botao ir" id="ir-busca">Buscar</button></div><div class="campos1"><label>Quero<select name="finalidade"><option value="">Comprar ou alugar</option><option value="aluguel">Alugar</option><option value="venda">Comprar</option></select></label>
 <label>Tipo<select name="tipo"><option value="">Todos</option></select></label>
@@ -134,10 +134,10 @@
 
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
 <script>document.write('<script src="site-publicado.js?t=' + Date.now() + '"><\/script>');</script>
-<script defer src="dados.js?v=43"></script>
-<script defer src="comum.js?v=43"></script>
-<script defer src="site.js?v=43"></script>
-<script defer src="modelo.js?v=43"></script>
-<script defer src="robo.js?v=43"></script>
+<script defer src="dados.js?v=45"></script>
+<script defer src="comum.js?v=45"></script>
+<script defer src="site.js?v=45"></script>
+<script defer src="modelo.js?v=45"></script>
+<script defer src="robo.js?v=45"></script>
 </body>
 </html>

@@ -251,7 +251,7 @@
   function abrir() {
     $("#robo").classList.add("aberto");
     const dica = $("#robo-dica"); if (dica) dica.remove();
-    if (!comecou) { comecou = true; menu("Oi! Sou o assistente da Imobiliária Dinâmika. 🏠\nPosso te mostrar imóveis para comprar ou alugar, ajudar a anunciar o seu, ou chamar um corretor."); }
+    if (!comecou) { comecou = true; menu("Oi! Sou o assistente da Imobiliária Dinâmika.\nPosso te mostrar imóveis para comprar ou alugar, ajudar a anunciar o seu, ou chamar um corretor."); }
     setTimeout(() => $("#robo-texto").focus(), 200);
   }
   $("#robo-botao").onclick = () => $("#robo").classList.contains("aberto") ? $("#robo").classList.remove("aberto") : abrir();
