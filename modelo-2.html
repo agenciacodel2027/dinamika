@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Onest:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css"><script defer src="vendor/leaflet/leaflet.js"></script>
-<link rel="stylesheet" href="estilo.css?v=49"><link rel="stylesheet" href="modelos.css?v=49"><link rel="stylesheet" href="marca.css?v=49">
+<link rel="stylesheet" href="estilo.css?v=50"><link rel="stylesheet" href="modelos.css?v=50"><link rel="stylesheet" href="marca.css?v=50">
 </head>
 <body class="mx m1 cor-petroleo">
 <div class="faixa-amostra" id="faixa-amostra" hidden><b>Demonstração</b> <a href="modelo-1.html">Cores da marca</a> <a href="modelo-2.html" aria-current=page>Petróleo</a> <a href="modelo-3.html">Azul-marinho</a> <a href="admin.html">Painel</a></div>
@@ -22,7 +22,7 @@
 <div class="envolve"><form class="procura1" id="busca"><div class="livre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="busca-livre" type="text" autocomplete="off" aria-label="Descreva o imóvel que você procura" placeholder="O que você procura? Ex.: casa 3 quartos até 1.700"><button type="button" id="voz" hidden aria-label="Buscar falando" title="Buscar falando"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="botao ir" id="ir-busca">Buscar</button></div><div class="campos1"><label>Quero<select name="finalidade"><option value="">Comprar ou alugar</option><option value="aluguel">Alugar</option><option value="venda">Comprar</option></select></label>
 <label>Tipo<select name="tipo"><option value="">Todos</option></select></label>
 <label class="so-bairro">Bairro<select name="bairro"><option value="">Todos</option></select></label>
-<label>Valor até<input name="max" inputmode="numeric" placeholder="Ex.: 2.000"></label><button class="botao-fino" type="submit">Aplicar filtros</button></div><div class="ideias"><button type="button" data-livre="casa 3 quartos">Casa com 3 quartos</button><button type="button" data-livre="aluguel até 1.500">Aluguel até R$ 1.500</button><button type="button" data-livre="ponto comercial">Ponto comercial</button><button type="button" data-livre="casa com piscina">Com piscina</button></div><p id="entendi" role="status"></p></form></div>
+<label>Valor até<input name="max" inputmode="numeric" placeholder="Ex.: 2.000"></label><button class="botao-fino" type="submit">Aplicar filtros</button></div><div class="ideias"><button type="button" data-livre="casa 3 quartos">Casa com 3 quartos</button><button type="button" data-livre="aluguel até 1.500">Aluguel até R$ 1.500</button><button type="button" data-livre="casa no centro">Casa no Centro</button><button type="button" data-livre="casa com churrasqueira">Com churrasqueira</button></div><p id="entendi" role="status"></p></form></div>
 <section id="mapa-secao" class="mapa-bloco" data-surge><div class="envolve"><div class="mapa-titulo"><h2 data-txt="mapa-titulo">Veja no mapa</h2><div class="mapa-contagem" id="mapa-contagem"></div></div>
 <div class="mapa-caixa"><div id="mapa" class="mapa" role="region" aria-label="Mapa dos imóveis"></div><div class="mapa-lista" id="mapa-lista" aria-label="Imóveis do mapa"></div></div><p class="mapa-aviso">Toque num imóvel para achar no mapa. Sem endereço informado, a posição é aproximada.</p></div></section>
 <section id="imoveis"><div class="envolve"><div class="cabeca-secao"><div><h2 id="titulo-lista">Imóveis em destaque</h2><p id="resumo-lista"></p></div><button type="button" id="ver-todos" class="botao-fino" aria-pressed="false">Ver todos</button></div><div class="filtros">
@@ -134,10 +134,10 @@
 
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
 <script>document.write('<script src="site-publicado.js?t=' + Date.now() + '"><\/script>');</script>
-<script defer src="dados.js?v=49"></script>
-<script defer src="comum.js?v=49"></script>
-<script defer src="site.js?v=49"></script>
-<script defer src="modelo.js?v=49"></script>
-<script defer src="robo.js?v=49"></script>
+<script defer src="dados.js?v=50"></script>
+<script defer src="comum.js?v=50"></script>
+<script defer src="site.js?v=50"></script>
+<script defer src="modelo.js?v=50"></script>
+<script defer src="robo.js?v=50"></script>
 </body>
 </html>

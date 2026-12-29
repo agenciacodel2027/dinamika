@@ -77,42 +77,5 @@ window.NK_IMOVEIS_EXEMPLO = [
     preco: 800, quartos: 2, banheiros: 1, vagas: 0, area: 0,
     descricao: "Casa de fundo com 2 quartos, sala, cozinha, banheiro e lavanderia. Não possui garagem. Aluguel de R$ 800,00 por mês.",
     destaque: true, fotos: ["fotos/cat-dk9-1.webp", "fotos/cat-dk9-2.webp", "fotos/cat-dk9-3.webp", "fotos/cat-dk9-4.webp"]
-  },
-  // Só no Instagram (out a nov/2026): NÃO estão no catálogo do WhatsApp. Confirmar se ainda estão disponíveis.
-  // O post não diz o bairro ("Coromandel"); sem preço no post = "Valor sob consulta".
-  {
-    id: "dk2", finalidade: "aluguel", tipo: "comercial", criadoEm: "2026-11-26",
-    titulo: "Ponto comercial com balcão e área verde", bairro: "Coromandel",
-    preco: 3800, quartos: 0, banheiros: 1, vagas: 0, area: 0,
-    descricao: "Amplo espaço comercial com balcão de atendimento, pia de apoio, espaço para cozinha, banheiro, cômodo adicional, mini lavanderia e área verde nos fundos. Aluguel de R$ 3.800,00 por mês.",
-    destaque: false, fotos: ["fotos/dk-DgN2b-6vl6Z.webp"], video: "https://www.instagram.com/reel/DgN2b-6vl6Z/"
-  },
-  {
-    id: "dk4", finalidade: "aluguel", tipo: "casa", criadoEm: "2026-11-14",
-    titulo: "Casa espaçosa 3 quartos com despensa", bairro: "Coromandel",
-    preco: 1620, quartos: 3, banheiros: 2, vagas: 1, area: 0,
-    descricao: "Casa espaçosa, com ambientes bem distribuídos: 3 quartos, sendo 1 suíte; banheiro social; sala; copa; cozinha; despensa; lavanderia; cômodo externo com banheiro externo e garagem para 1 carro. Aluguel de R$ 1.620,00 por mês.",
-    destaque: false, fotos: ["fotos/dk-DfuT18tM1Se.webp"], video: "https://www.instagram.com/reel/DfuT18tM1Se/"
-  },
-  {
-    id: "dk5", finalidade: "aluguel", tipo: "casa", criadoEm: "2026-11-11",
-    titulo: "Casa 3 quartos com suíte e copa", bairro: "Coromandel",
-    preco: 1100, quartos: 3, banheiros: 2, vagas: 1, area: 0,
-    descricao: "Casa confortável e com ótima localização: 3 quartos, sendo 1 suíte; sala; cozinha; copa; banheiro social; lavanderia e garagem para 1 carro. Aluguel de R$ 1.100,00 por mês.",
-    destaque: false, fotos: ["fotos/dk-DfmZ8Vgs3j2.webp"], video: "https://www.instagram.com/reel/DfmZ8Vgs3j2/"
-  },
-  {
-    id: "dk6", finalidade: "aluguel", tipo: "casa", criadoEm: "2026-10-16",
-    titulo: "Sobrado 3 quartos com 2 vagas", bairro: "Coromandel",
-    preco: 0, quartos: 3, banheiros: 3, vagas: 2, area: 0,
-    descricao: "Sobrado para aluguel: 3 quartos, sendo uma suíte; sala; cozinha com armários; área de claridade; lavanderia; 2 banheiros sociais e garagem para 2 carros.",
-    destaque: false, fotos: ["fotos/dk-Dej2NDRx4z6.webp"], video: "https://www.instagram.com/reel/Dej2NDRx4z6/"
-  },
-  {
-    id: "dk7", finalidade: "aluguel", tipo: "casa", criadoEm: "2026-10-07",
-    titulo: "Casa alto padrão com piscina", bairro: "Coromandel",
-    preco: 0, quartos: 3, banheiros: 2, vagas: 2, area: 0,
-    descricao: "Casa de alto padrão para aluguel: 3 quartos, sendo uma suíte; sala; banheiro social; cozinha com armários, cooktop, churrasqueira e despensa; área de lazer com piscina e lavabo; lavanderia e garagem para 2 carros.",
-    destaque: false, fotos: ["fotos/dk-DeMR9JeRWoa.webp"], video: "https://www.instagram.com/reel/DeMR9JeRWoa/"
   }
 ];

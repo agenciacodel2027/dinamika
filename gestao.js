@@ -23,10 +23,10 @@
     G.clientes = [
       { id: "cx1", exemplo: true, nome: "Ana (exemplo)", tel: "", quer: "aluguel", tipo: "casa", max: 1700, quartos: 3, bairros: "Centro", origem: "Instagram", etapa: "atendimento", pagamento: "Financiamento + FGTS", proximo: iso(0), corretor: "Sônia", obs: "Quer quintal para o cachorro.", criado: iso(-3), avisados: [] },
       { id: "cx2", exemplo: true, nome: "Carlos (exemplo)", tel: "", quer: "aluguel", tipo: "comercial", max: 4000, quartos: 0, bairros: "", origem: "WhatsApp", etapa: "novo", pagamento: "", proximo: "", corretor: "", obs: "Vai abrir uma loja de roupas.", criado: iso(-2), avisados: [] },
-      { id: "cx3", exemplo: true, nome: "Família Souza (exemplo)", tel: "", quer: "venda", tipo: "casa", max: 0, quartos: 4, bairros: "", origem: "Indicação", etapa: "visita", pagamento: "À vista", proximo: iso(2), corretor: "Sônia", obs: "Precisam de piscina.", criado: iso(-6), avisados: [] }
+      { id: "cx3", exemplo: true, nome: "Família Souza (exemplo)", tel: "", quer: "venda", tipo: "casa", max: 0, quartos: 4, bairros: "", origem: "Indicação", etapa: "visita", pagamento: "À vista", proximo: iso(2), corretor: "Sônia", obs: "Querem área gourmet.", criado: iso(-6), avisados: [] }
     ];
-    G.visitas = [{ id: "vx1", exemplo: true, dia: iso(0), hora: "16:00", imovel: "dk7", cliente: "cx3", corretor: "Renato", obs: "Pegar a chave na imobiliária", feita: false }];
-    G.contratos = [{ id: "kx1", exemplo: true, imovel: "dk5", valor: 1100, dia: Math.min(28, d.getDate() + 3), inquilino: "Inquilino (exemplo)", telInq: "", dono: "Proprietário (exemplo)", telDono: "", inicio: iso(-20), fim: iso(345), taxa: 10, indice: "IGP-M", garantia: "Caução", pagos: [], repassados: [] }];
+    G.visitas = [{ id: "vx1", exemplo: true, dia: iso(0), hora: "16:00", imovel: "dk1", cliente: "cx3", corretor: "Renato", obs: "Pegar a chave na imobiliária", feita: false }];
+    G.contratos = [{ id: "kx1", exemplo: true, imovel: "dk8", valor: 2200, dia: Math.min(28, d.getDate() + 3), inquilino: "Inquilino (exemplo)", telInq: "", dono: "Proprietário (exemplo)", telDono: "", inicio: iso(-20), fim: iso(345), taxa: 10, indice: "IGP-M", garantia: "Caução", pagos: [], repassados: [] }];
   }
   function carregar() {
     try { const g = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (g) return Object.assign({ em: 0, clientes: [], visitas: [], contratos: [], donos: {}, chaves: [], compromissos: [], docs: [] }, g); } catch (e) {}
