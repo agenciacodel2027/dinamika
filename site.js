@@ -29,7 +29,7 @@
   $("#rodape-threads").href = "https://www.threads.net/@" + C.threads;
   $("#rodape-threads").textContent = "Threads @" + C.threads;
   $("#rodape-threads").hidden = !C.threads; $("#rodape-email").hidden = !C.email;
-  $("#fone-topo").textContent = C.whatsappTexto; $("#fone-topo").href = "tel:+" + C.whatsapp; $("#end-topo").textContent = C.endereco;
+  if ($("#fone-topo")) { $("#fone-topo").textContent = C.whatsappTexto; $("#fone-topo").href = "tel:+" + C.whatsapp; $("#end-topo").textContent = C.endereco; }
   if (!C.email) $("#rodape-email").hidden = true;
   if (!C.threads) $("#rodape-threads").hidden = true;
   if (C.whatsapp2) { const w = document.createElement("a"); w.target = "_blank"; w.rel = "noopener"; w.href = "https://wa.me/" + C.whatsapp2 + "?text=" + encodeURIComponent("Olá, Dinâmika! Vim pelo site."); w.textContent = "WhatsApp " + C.whatsapp2Texto; $("#rodape-whats").after(w); }
@@ -191,6 +191,34 @@
 
   function numero(txt) { return Number(String(txt || "").replace(/\D/g, "")) || 0; }
 
+  // Busca inteligente: entende "casa 3 quartos até 1.500" escrito ou falado
+  const semAcento = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const textoDe = i => semAcento([i.titulo, i.descricao, i.bairro, i.rua, i.id, NK.TIPOS[i.tipo]].join(" "));
+  const NUM = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5 };
+  const TIPO_DE = [["apartamento", /\b(apartamentos?|aptos?|ape)\b/], ["terreno", /\b(terrenos?|lotes?)\b/], ["rural", /\b(chacaras?|sitios?|fazendas?)\b/], ["comercial", /\b(comercial|comerciais|ponto|loja|sala comercial|comodo comercial|galpao)\b/], ["casa", /\b(casas?|sobrados?)\b/]];
+  const SOBRA = /^(de|da|do|das|dos|com|para|pra|pro|por|em|no|na|um|uma|e|ou|o|a|os|as|ate|que|quero|queria|preciso|procuro|busco|imovel|imoveis|reais|real|mil|mes|valor|preco|r|quartos?|qtos?|dormitorios?|coromandel|mg|mais|menos|maximo|max|tenha|tem|seja)$/;
+  function entender(frase) {
+    let s = semAcento(frase).replace(/r\$/g, " "); const f = { finalidade: "", tipo: "", max: 0, quartos: 0, palavras: [] };
+    if (/\b(alug\w*|locacao)\b/.test(s)) f.finalidade = "aluguel"; else if (/\b(compr\w*|vend\w*)\b/.test(s)) f.finalidade = "venda";
+    s = s.replace(/\b(alug\w*|locacao|compr\w*|vend\w*)\b/g, " ");
+    s = s.replace(/\b(\d|um|uma|dois|duas|tres|quatro|cinco)\s*(quartos?|qtos?|dormitorios?)\b/, (_, n) => { f.quartos = Number(n) || NUM[n]; return " "; });
+    s = s.replace(/\b(?:ate|max\w*|menos de|no maximo)\s*([\d.,]+)\s*(mil)?\b/, (_, n, mil) => { f.max = numero(n.replace(/,\d\d$/, "")) * (mil ? 1000 : 1); return " "; });
+    s = s.replace(/\b(?:ate|menos de)\s*(?:(um|dois|duas|tres|quatro|cinco)\s+)?mil\b/, (_, n) => { f.max = (NUM[n] || 1) * 1000; return " "; });
+    if (!f.max) s = s.replace(/\b(\d{1,3}(?:\.\d{3})+|\d{3,})\b/, (_, n) => { f.max = numero(n); return " "; });
+    for (const [k, r] of TIPO_DE) if (r.test(s)) { f.tipo = k; if (!/sobrado/.test(s)) s = s.replace(r, " "); break; }
+    f.palavras = s.split(/[^a-z0-9]+/).filter(p => p.length > 1 && !SOBRA.test(p)).map(p => p.length > 4 ? p.replace(/s$/, "") : p);
+    return f;
+  }
+  function buscarFrase(frase) {
+    const f = entender(frase);
+    filtro = { finalidade: f.finalidade, tipo: f.tipo, bairro: "", max: f.max };
+    extra.quartos = f.quartos; extra.palavras = f.palavras.length ? f.palavras : null;
+    form.finalidade.value = f.finalidade; form.tipo.value = f.tipo; form.bairro.value = ""; form.max.value = f.max ? f.max.toLocaleString("pt-BR") : "";
+    document.querySelectorAll("#chips-quartos button").forEach(x => x.classList.toggle("ativo", Number(x.dataset.q) === f.quartos));
+    marcarAba(f.finalidade); desenhar();
+    return { ...f, total: filtrar().length };
+  }
+
   function filtrar() {
     return imoveis.filter(i =>
       (filtro.finalidade !== "favoritos" || favs.includes(i.id)) &&
@@ -199,6 +227,7 @@
       (!filtro.bairro || i.bairro === filtro.bairro) &&
       (!filtro.max || i.preco <= filtro.max) &&
       (!extra.quartos || (i.quartos || 0) >= extra.quartos) &&
+      (!extra.palavras || extra.palavras.every(p => textoDe(i).includes(p))) &&
       (!extra.codigo || i.id.toUpperCase().includes(extra.codigo))
     ).sort({
       recentes: (a, b) => String(b.criadoEm || "").localeCompare(String(a.criadoEm || "")),
@@ -208,18 +237,20 @@
     }[extra.ordem] || ((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0)));
   }
 
+  const ICO = { quarto: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/>', banho: '<path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V6a2 2 0 0 1 4 0"/>', vaga: '<path d="M4 16v-4l2-5h12l2 5v4M4 12h16M4 16h16M6 16v2M18 16v2"/>', area: '<path d="M4 4h16v16H4zM4 9h4M4 14h4M9 20v-4M14 20v-4"/>' };
+  const ico = k => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
   function medidas(i) {
     const m = [];
-    if (i.quartos) m.push(`<span>🛏 ${i.quartos} quarto${i.quartos > 1 ? "s" : ""}</span>`);
-    if (i.banheiros) m.push(`<span>🚿 ${i.banheiros}</span>`);
-    if (i.vagas) m.push(`<span>🚗 ${i.vagas}</span>`);
-    if (i.area) m.push(`<span>📐 ${NK.area(i.area)}</span>`);
+    if (i.quartos) m.push(`<span>${ico("quarto")} ${i.quartos} quarto${i.quartos > 1 ? "s" : ""}</span>`);
+    if (i.banheiros) m.push(`<span>${ico("banho")} ${i.banheiros} banheiro${i.banheiros > 1 ? "s" : ""}</span>`);
+    if (i.vagas) m.push(`<span>${ico("vaga")} ${i.vagas} vaga${i.vagas > 1 ? "s" : ""}</span>`);
+    if (i.area) m.push(`<span>${ico("area")} ${NK.area(i.area)}</span>`);
     return m.join("");
   }
 
   function desenhar() {
     const lista = filtrar();
-    const algumFiltro = filtro.finalidade || filtro.tipo || filtro.bairro || filtro.max || extra.quartos || extra.codigo;
+    const algumFiltro = filtro.finalidade || filtro.tipo || filtro.bairro || filtro.max || extra.palavras || extra.quartos || extra.codigo;
     $("#titulo-lista").textContent = algumFiltro ? "Resultado da busca" : "Imóveis em destaque";
     $("#resumo-lista").textContent = lista.length + (lista.length === 1 ? " imóvel encontrado." : " imóveis encontrados.");
     $("#grade").innerHTML = lista.length ? lista.map((i, n) => `
@@ -341,6 +372,7 @@
 
   form.addEventListener("submit", e => {
     e.preventDefault();
+    extra.palavras = extra.palavras || null;
     filtro = { finalidade: form.finalidade.value, tipo: form.tipo.value, bairro: form.bairro.value, max: numero(form.max.value) };
     marcarAba(filtro.finalidade);
     desenhar();
@@ -394,7 +426,7 @@
   }
 
   // O robô usa as mesmas funções
-  window.NK_SITE = { abrir, imoveis: () => imoveis };
+  window.NK_SITE = { buscarFrase, abrir, imoveis: () => imoveis };
   desenhar();
   desenharFechados();
   // Mapa de Coromandel com os pinos dos imóveis disponíveis

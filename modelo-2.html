@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imobiliária Dinâmika — casas, apartamentos, lotes e chácaras</title>
+<meta name="description" content="Imóveis para comprar e alugar com a Imobiliária Dinâmika. Atendimento pelo WhatsApp (34) 99154-1662. Desde 2014 em Coromandel-MG.">
+<meta name="theme-color" content="#151312">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"><script defer src="vendor/leaflet/leaflet.js"></script>
+<link rel="stylesheet" href="estilo.css?v=34"><link rel="stylesheet" href="modelos.css?v=34">
+</head>
+<body class="mx m2">
+<div class="faixa-amostra" id="faixa-amostra" hidden><b>Demonstração</b> <a href="modelo-1.html">Modelo 1</a> <a href="modelo-2.html" aria-current=page>Modelo 2</a> <a href="modelo-3.html">Modelo 3</a> <a href="admin.html">Painel</a></div>
+<header class="topo"><div class="envolve"><a href="#" id="logo-topo" aria-label="Início"></a><nav><a href="#imoveis">Imóveis</a><a href="#mapa-secao">Mapa</a><a href="#fechados" id="menu-fechados" hidden>Vendidos</a><a href="#quem-somos">Quem somos</a><a href="#equipe" id="menu-equipe" hidden>Equipe</a><a href="#simulador">Financiamento</a><a href="#anunciar">Anunciar</a></nav><a class="botao botao-whats" id="whats-topo" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg><span>WhatsApp</span></a><button type="button" id="abre-menu" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<main>
+
+<section class="capa2"><div class="envolve"><div class="capa2-texto"><p class="desde" id="selo-premio" hidden><span></span></p><h1 data-txt="abertura-titulo">Seu novo lar começa aqui.</h1><p class="capa-sub" data-txt="abertura-texto">Compra, venda, aluguel e administração de imóveis, com uma equipe que conhece cada rua da cidade.</p><form id="busca"><div class="livre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="busca-livre" type="text" autocomplete="off" aria-label="Descreva o imóvel que você procura" placeholder="Descreva o imóvel que você quer"><button type="button" id="voz" hidden aria-label="Buscar falando" title="Buscar falando"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="botao ir" id="ir-busca">Buscar</button></div><div class="ideias"><button type="button" data-livre="casa 3 quartos">Casa com 3 quartos</button><button type="button" data-livre="aluguel até 1.500">Aluguel até R$ 1.500</button><button type="button" data-livre="ponto comercial">Ponto comercial</button><button type="button" data-livre="casa com piscina">Com piscina</button></div><p id="entendi" role="status"></p><div hidden><label>Quero<select name="finalidade"><option value="">Comprar ou alugar</option><option value="aluguel">Alugar</option><option value="venda">Comprar</option></select></label>
+<label>Tipo<select name="tipo"><option value="">Todos</option></select></label>
+<label class="so-bairro">Bairro<select name="bairro"><option value="">Todos</option></select></label>
+<label>Valor até<input name="max" inputmode="numeric" placeholder="Ex.: 2.000"></label></div></form></div><div id="vitrine-viva" class="vitrine-viva" aria-label="Imóveis da Dinâmika"></div></div></section>
+<section id="imoveis"><div class="envolve"><div class="cabeca-secao"><div><h2 id="titulo-lista">Imóveis em destaque</h2><p id="resumo-lista"></p></div><div class="setas"><button type="button" data-passa="-1" aria-label="Voltar">←</button><button type="button" data-passa="1" aria-label="Avançar">→</button></div></div><div class="filtros">
+        <div class="abas" role="tablist">
+          <button type="button" data-aba="" class="ativo">Todos</button>
+          <button type="button" data-aba="aluguel">Para alugar</button>
+          <button type="button" data-aba="venda">À venda</button>
+          <button type="button" data-aba="favoritos">♥ Salvos</button>
+        </div>
+        <div class="barra-filtros">
+          <div class="chips" id="chips-quartos"><span>Quartos</span><button type="button" data-q="0" class="ativo">Todos</button><button type="button" data-q="1">1+</button><button type="button" data-q="2">2+</button><button type="button" data-q="3">3+</button><button type="button" data-q="4">4+</button></div>
+          <label>Ordenar<select id="ordenar"><option value="">Destaques</option><option value="recentes">Mais recentes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option></select></label>
+          <label>Código<input id="busca-codigo" placeholder="Ex.: DK3" autocomplete="off"></label>
+        </div>
+      </div>
+      </div><div class="grade" id="grade"></div><div class="envolve"><div class="avise">
+        <div><h3>Não achou o que procura?</h3><p>Diga o que você quer e a Dinâmika avisa no WhatsApp quando chegar um imóvel assim.</p></div>
+        <form id="form-avise"><input name="pedido" required aria-label="O que você procura" placeholder="Ex.: casa 3 quartos até R$ 1.500"><button class="botao">Me avise</button></form>
+<small class="aviso-lgpd">Ao enviar, você concorda que a Dinâmika use o seu contato para te avisar de imóveis. <a href="privacidade.html">Privacidade</a></small></div></div></section>
+<section class="sobre2" id="quem-somos" data-surge><div class="envolve"><img src="fotos/equipe-quadrada.webp" alt="Equipe da Imobiliária Dinâmika" width="1253" height="1250" loading="lazy"><div><h2 data-txt="quem-titulo">Seu sonho, nosso compromisso</h2>
+<p data-txt="quem-texto">Desde 2014, a Dinâmika vem transformando o mercado imobiliário de Coromandel com profissionalismo, agilidade e proximidade. A equipe cuida de cada atendimento, para quem quer comprar, vender, alugar ou deixar o imóvel administrado.</p>
+<a class="botao" id="whats-quem" target="_blank" rel="noopener">Falar com a equipe</a><dl class="fatos"><div><dt data-txt="premio1-titulo">Desde 2014</dt><dd data-txt="premio1-sub">em Coromandel, com a mesma proximidade</dd></div><div><dt data-txt="premio2-titulo">Administração completa</dt><dd data-txt="premio2-sub">para quem tem imóvel e quer alugar</dd></div></dl></div></div></section>
+<section id="mapa-secao" class="mapa-bloco" data-surge><div class="envolve"><div class="mapa-titulo"><h2 data-txt="mapa-titulo">Veja no mapa</h2><div class="mapa-contagem" id="mapa-contagem"></div></div>
+<div class="mapa-caixa"><div id="mapa" class="mapa" role="region" aria-label="Mapa dos imóveis"></div><div class="mapa-lista" id="mapa-lista" aria-label="Imóveis do mapa"></div></div><p class="mapa-aviso">Toque num imóvel para achar no mapa. Sem endereço informado, a posição é aproximada.</p></div></section>
+<section id="simulador" class="parcela" data-surge>
+    <div class="envolve parcela-grade">
+      <div>
+        <h2 data-txt="sim-titulo">Quanto fica a parcela?</h2>
+        <p data-txt="sim-texto">Simule o financiamento em segundos. Depois, a Dinâmika faz a simulação oficial no banco com você, usando FGTS se tiver.</p>
+        <div class="sim-campos">
+          <label>Valor do imóvel<input id="sim-valor" inputmode="numeric" value="300.000"></label>
+          <label>Entrada<input id="sim-entrada" inputmode="numeric" value="60.000"></label>
+          <label>Prazo: <b id="sim-prazo-txt">30 anos</b><input id="sim-prazo" type="range" min="5" max="35" step="1" value="30"></label>
+          <label>Juros ao ano (%)<input id="sim-juros" type="number" step="0.1" min="0" value="10.5"></label>
+        </div>
+      </div>
+      <div class="sim-resultado">
+        <div id="sim-resultado"></div>
+        <a class="botao botao-whats" id="sim-whats" target="_blank" rel="noopener">Quero ajuda com o financiamento</a>
+        <a class="sim-fone" id="sim-fone" hidden></a>
+        <small class="sim-nota">Valor aproximado, sem seguros e taxas do banco.</small>
+      </div>
+    </div>
+  </section>
+<section class="ajuda" id="servicos" data-surge><div class="envolve"><h2 data-txt="servicos-titulo">Como a Dinâmika ajuda</h2><div class="ajuda-lista">
+<div><h3 data-txt="serv1-titulo">Comprar e vender</h3><p data-txt="serv1-texto">Mostramos as opções que cabem no seu bolso e cuidamos da negociação e dos documentos.</p></div>
+<div><h3 data-txt="serv2-titulo">Alugar sem dor de cabeça</h3><p data-txt="serv2-texto">Visita, contrato e vistoria acompanhados de perto, para quem aluga e para quem é dono.</p></div>
+<div><h3 data-txt="serv3-titulo">Financiamento</h3><p data-txt="serv3-texto">Orientação para usar financiamento e FGTS, com a simulação feita junto com você.</p></div></div></div></section>
+<section data-surge><div class="envolve"><div id="equipe" class="time" hidden><h3 class="equipe-t" data-txt="equipe-titulo">Quem vai te atender</h3><div class="grade-equipe" id="grade-equipe"></div></div></div></section>
+<section class="fechados" id="fechados" hidden>
+    <div class="envolve">
+      <div class="cabeca-secao"><h2>Negócios fechados</h2><div class="placar" id="placar-fechados"></div></div>
+      <div class="grade" id="grade-fechados"></div>
+    </div>
+  </section><section id="anunciar" class="anuncie" data-surge>
+    <div class="envolve">
+      <h2 data-txt="anunciar-titulo">Quer vender ou alugar o seu imóvel?</h2>
+      <div>
+        <p data-txt="anunciar-texto">Mande as informações pelo WhatsApp. A gente avalia, fotografa e divulga.</p>
+        <a class="botao" id="whats-anunciar" target="_blank" rel="noopener" data-txt="anunciar-botao">Anunciar meu imóvel</a>
+      </div>
+    </div>
+  </section><section id="redes" class="insta">
+    <div class="envolve">
+      <div class="cabeca-secao"><h2 data-txt="redes-titulo">Siga a Dinâmika</h2><div class="redes" id="redes-topo"></div></div>
+      <div class="posts-insta" id="posts-insta"></div>
+    </div>
+  </section>
+</main>
+<footer class="rodape" id="contato">
+  <div class="envolve">
+    <div class="colunas">
+      <div>
+        <span class="logo-claro" id="logo-rodape"></span>
+        <p id="texto-rodape" data-txt="rodape-texto">Desde 2014 realizando sonhos. Compra, venda, locação, administração e assessoria imobiliária em Coromandel.</p>
+      </div>
+      <div>
+        <h4>Fale com a gente</h4>
+        <a id="rodape-whats" target="_blank" rel="noopener"></a>
+        <a id="rodape-email"></a>
+        <a id="rodape-endereco" target="_blank" rel="noopener"></a>
+        <div id="rodape-equipe"></div>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <a id="rodape-insta" target="_blank" rel="noopener"></a>
+        <a id="rodape-threads" target="_blank" rel="noopener"></a>
+        <div class="redes redes-rodape" id="redes-rodape"></div>
+      </div>
+    </div>
+    <div class="final"><span id="copy"></span><span id="empresa"></span><span id="creci"></span><a href="privacidade.html">Privacidade</a><a class="link-painel" href="admin.html">Área da equipe</a></div>
+  </div>
+</footer>
+
+<div class="aviso-privacidade" id="aviso-privacidade" hidden><p>Este site guarda no seu aparelho só os seus favoritos e os imóveis vistos. <a href="privacidade.html">Saiba mais</a></p><button type="button" id="aviso-ok">Entendi</button></div>
+
+<div class="janela" id="janela" role="dialog" aria-modal="true" aria-label="Detalhes do imóvel"><div class="caixa" id="janela-caixa"></div></div>
+
+<button class="robo-botao" id="robo-botao" aria-label="Abrir o assistente">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-linecap="round" stroke-width="3"/></svg>
+  <span class="bolinha"></span>
+</button>
+<div class="robo-dica" id="robo-dica" hidden>Oi! Posso te ajudar a achar um imóvel?</div>
+<div class="robo" id="robo">
+  <div class="cabeca">
+    <div class="avatar">DK</div>
+    <div><b>Assistente Dinâmika</b><small>Responde na hora · 24 horas</small></div>
+    <button id="robo-fechar" aria-label="Fechar">×</button>
+  </div>
+  <div class="conversa" id="conversa"></div>
+  <form id="robo-form"><input id="robo-texto" aria-label="Mensagem" placeholder="Escreva aqui..." autocomplete="off"><button aria-label="Enviar">➤</button></form>
+</div>
+
+<script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="site-publicado.js?t=' + Date.now() + '"><\/script>');</script>
+<script defer src="dados.js?v=34"></script>
+<script defer src="comum.js?v=34"></script>
+<script defer src="site.js?v=34"></script>
+<script defer src="modelo.js?v=34"></script>
+<script defer src="robo.js?v=34"></script>
+</body>
+</html>
