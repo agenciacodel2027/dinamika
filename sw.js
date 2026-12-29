@@ -1,7 +1,7 @@
 // Dinâmika: avisos do painel + cópia do site no aparelho (funciona sem internet).
 // Páginas e código: tenta a internet primeiro e guarda a cópia; sem internet, usa a cópia.
 // Fotos, letras e pedaços do mapa: usa a cópia guardada primeiro (mais rápido).
-const CACHE = "dinamika-v5";
+const CACHE = "dinamika-v6";
 const BASICO = ["./", "index.html", "admin.html", "privacidade.html", "estilo.css", "modelos.css", "marca.css", "modelo.js", "site.js", "comum.js", "dados.js", "admin.js", "gestao.js", "acesso.js", "porta.js", "painel-site.js", "site-publicado.js", "robo.js",
   "imoveis-publicados.js", "vendor/fontes/fontes.css", "vendor/leaflet/leaflet.css", "vendor/leaflet/leaflet.js", "vendor/qrcode.js", "fotos/equipe-recorte.webp"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(BASICO.map(u => c.add(u).catch(() => {}))))); });

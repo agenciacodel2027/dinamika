@@ -306,6 +306,7 @@
     const g = ctx.createLinearGradient(0, fotoH - 260, 0, fotoH);
     g.addColorStop(0, "rgba(31, 28, 26,0)"); g.addColorStop(1, "rgba(31, 28, 26,1)");
     ctx.fillStyle = g; ctx.fillRect(0, fotoH - 260, W, 262);
+    ctx.fillStyle = "#1F1C1A"; ctx.fillRect(0, fotoH, W, H - fotoH); // foto em pe nao vaza por baixo do texto
 
     // Logo
     pilula(48, 48, 330, 164, 24, "#fff");
