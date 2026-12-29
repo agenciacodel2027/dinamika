@@ -182,3 +182,5 @@
 @media (min-width: 561px) and (max-width: 900px) { .lamina { height: 860px; } }
 .m1.na-abertura .robo-botao, .m1.na-abertura .robo-dica { opacity: 0; pointer-events: none; visibility: hidden; } .m1 .robo-botao { transition: opacity .3s, transform .2s; }
 @media (max-width: 900px) { .lam-grafite { background-image: none; } }
+.mx section#redes { padding-top: clamp(56px, 7vw, 104px); }
+@media (max-width: 560px) { .m1 .sim-resultado .botao { padding: 10px 14px; text-align: center; font-size: .97rem; } }
